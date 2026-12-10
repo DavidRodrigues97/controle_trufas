@@ -54,3 +54,14 @@ export function sugerirDistribuicao(socios: SocioSaldo[], valor: number, modo: '
   }
   return res;
 }
+
+/**
+ * Valor sugerido para distribuir no fechamento:
+ * lucro do mês menos o percentual de segurança, sem passar do que há em caixa.
+ * Arredonda para baixo, em centavos.
+ */
+export function valorADistribuir(lucroMes: number, pctSeguranca: number, caixa: number): number {
+  const pct = Math.min(100, Math.max(0, pctSeguranca || 0));
+  const bruto = Math.min(lucroMes * (1 - pct / 100), caixa);
+  return bruto > 0 ? Math.floor(bruto * 100 + 1e-6) / 100 : 0;
+}

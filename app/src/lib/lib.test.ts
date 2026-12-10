@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { parseData, parseValor, similaridadeNome } from './format';
 import { acharCliente, lerComprovante } from './comprovante';
-import { sugerirDistribuicao } from './distribuicao';
+import { sugerirDistribuicao, valorADistribuir } from './distribuicao';
 
 describe('format', () => {
   it('valores', () => {
@@ -114,5 +114,12 @@ describe('distribuicao', () => {
       { id: 2, nome: 'B', percentual: 50, total_recebido: 999 },
     ], 100, 'percentual');
     expect(s.map((x) => x.valor)).toEqual([50, 50]);
+  });
+  it('lucro do mês menos a segurança, sem passar do caixa', () => {
+    expect(valorADistribuir(1000, 10, 5000)).toBe(900);
+    expect(valorADistribuir(1000, 10, 500)).toBe(500);
+    expect(valorADistribuir(-50, 10, 500)).toBe(0);
+    expect(valorADistribuir(333.33, 15, 1000)).toBe(283.33);
+    expect(valorADistribuir(1000, 0, 5000)).toBe(1000);
   });
 });

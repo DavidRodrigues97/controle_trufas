@@ -1,0 +1,10 @@
+{
+  "planilha_id": "ID-DA-PLANILHA-DO-GOOGLE",
+  "saldo_inicial": { "DINHEIRO": 0, "INTER": 0 },
+  "ajustes_socios": [],
+  "contas_extra_socio": {},
+  "esperado": {
+    "contas": { "DINHEIRO": 0, "INTER": 0 },
+    "socios": { "SOCIO1": 0, "SOCIO2": 0 }
+  }
+}

@@ -1,0 +1,17 @@
+export interface Perfil { id: string; nome: string; email: string | null; aprovado: boolean; admin: boolean }
+export interface Socio { id: number; nome: string; percentual: number; usuario_id: string | null; ativo: boolean }
+export interface Conta { id: number; nome: string; tipo: 'banco' | 'dinheiro' | 'socio'; socio_id: number | null; saldo_inicial: number; titular: string | null; ativo: boolean }
+export interface Cliente { id: number; nome: string; apelido: string | null; telefone: string | null; nomes_pix: string[]; obs: string | null; ativo: boolean }
+export interface SaldoCliente { id: number; nome: string; apelido: string | null; telefone: string | null; ativo: boolean; total_vendido: number; total_pago: number; saldo_devedor: number; ultima_movimentacao: string | null }
+export interface Venda { id: number; data: string; cliente_id: number; quantidade: number | null; descricao: string | null; valor: number; socio_id: number | null }
+export interface Recebimento { id: number; data: string; cliente_id: number | null; nome_pagador: string | null; valor: number; forma: 'pix' | 'dinheiro' | 'outro'; conta_id: number; abate_fiado: boolean; origem: string; comprovante_id: number | null; conferido: boolean; obs: string | null }
+export interface Gasto { id: number; data: string; local: string; descricao: string | null; total_bruto: number | null; desconto: number; total: number; conta_id: number; origem: string; comprovante_id: number | null; conferido: boolean; obs: string | null }
+export interface Transferencia { id: number; data: string; conta_origem_id: number; conta_destino_id: number; valor: number; conferido: boolean; obs: string | null }
+export interface Distribuicao { id: number; data: string; socio_id: number; valor: number; conta_id: number | null; gasto_id: number | null; fechamento: string | null; conferido: boolean; obs: string | null }
+export interface Mensagem { id: number; conversa: string; autor_id: string | null; texto: string | null; anexo_path: string | null; created_at: string }
+export interface SaldoConta { id: number; nome: string; tipo: string; saldo: number }
+export interface SaldoSocio { id: number; nome: string; percentual: number; total_recebido: number; retiradas: number; aportes: number }
+export interface ResumoMes { mes: string; recebidos: number; gastos: number; vendido: number; qtd_vendida: number; distribuido: number }
+export interface Pendencia { id: number; extrato_id: number | null; tabela: 'recebimentos' | 'gastos' | 'distribuicoes' | 'transferencias'; registro_id: number; data: string; valor: number; descricao: string; status: 'aberta' | 'resolvida' | 'ignorada'; resolucao: string | null; created_at: string }
+export interface ResumoExtrato { ok: boolean; vazio?: boolean; ja_processado?: boolean; periodo_inicio?: string; periodo_fim?: string; linhas?: number; antes_do_corte?: number; novas?: number; ja_no_app?: number; recebimentos_criados?: number; gastos_criados?: number; distribuicoes_criadas?: number; transferencias_criadas?: number; questionamentos?: number; questionamentos_resolvidos?: number; saldo_banco?: number | null; saldo_app?: number | null }
+export interface Extrato { id: number; conta_id: number; origem: string; nome_arquivo: string | null; periodo_inicio: string | null; periodo_fim: string | null; saldo_final: number | null; saldo_app: number | null; resumo: ResumoExtrato | null; created_at: string }

@@ -26,7 +26,9 @@ h2 { font-size: 1.05rem; margin: 18px 0 8px; }
 h3 { font-size: .95rem; margin: 12px 0 6px; }
 small, .suave { color: var(--suave); }
 
-.app { max-width: 760px; margin: 0 auto; padding: 14px 14px calc(84px + env(safe-area-inset-bottom)); }
+.app { max-width: 760px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom)); }
+/* Faixa atrás do relógio/bateria do iPhone (app instalado): o conteúdo rolado não aparece por baixo */
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--creme); z-index: 15; pointer-events: none; }
 .topo { position: sticky; top: 0; z-index: 5; background: var(--choco); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px; }
 .topo b { flex: 1; font-size: 1.05rem; }
 .topo a, .topo button { color: #fff; }
